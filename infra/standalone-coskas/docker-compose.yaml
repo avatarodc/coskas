@@ -1,0 +1,69 @@
+services:
+
+  coskas-db:
+    image: mysql:8.3
+    container_name: coskas-db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: coskas
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MYSQL_USER: ${DB_USERNAME}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "${DB_PORT:-3306}:3306"
+    volumes:
+      - coskas-db-data:/var/lib/mysql
+    networks:
+      - coskas-net
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-uroot", "-p${DB_ROOT_PASSWORD}", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  coskas-app:
+    image: tomcat:10.1-jdk21
+    container_name: coskas-app
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-8080}:8080"
+    environment:
+      ENVIRONMENT_PROFILES: prod
+      SECRET_KEY: ${SECRET_KEY}
+      DB_URL: jdbc:mysql://coskas-db:3306/coskas?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+      MAIL_HOST: ${MAIL_HOST:-}
+      MAIL_PORT: ${MAIL_PORT:-587}
+      MAIL_USERNAME: ${MAIL_USERNAME:-}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+      AT_USERNAME: ${AT_USERNAME:-sandbox}
+      AT_API_KEY: ${AT_API_KEY:-}
+      AT_SENDER_ID: COSKAS
+      AT_SANDBOX: ${AT_SANDBOX:-true}
+      TWILIO_ACCOUNT_SID: ${TWILIO_ACCOUNT_SID:-}
+      TWILIO_AUTH_TOKEN: ${TWILIO_AUTH_TOKEN:-}
+      TWILIO_WHATSAPP_FROM: ${TWILIO_WHATSAPP_FROM:-whatsapp:+14155238886}
+      PAYDUNYA_MASTER_KEY: ${PAYDUNYA_MASTER_KEY:-}
+      PAYDUNYA_PRIVATE_KEY: ${PAYDUNYA_PRIVATE_KEY:-}
+      PAYDUNYA_TOKEN: ${PAYDUNYA_TOKEN:-}
+      UPLOADS_DIR: ${UPLOADS_DIR:-/opt/coskas/uploads}
+    volumes:
+      - ./coskas.war:/usr/local/tomcat/webapps/ROOT.war
+      - coskas-logs:/usr/local/tomcat/logs
+      - coskas-uploads:/opt/coskas/uploads
+    depends_on:
+      coskas-db:
+        condition: service_healthy
+    networks:
+      - coskas-net
+
+volumes:
+  coskas-db-data:
+  coskas-logs:
+  coskas-uploads:
+
+networks:
+  coskas-net:
+    driver: bridge
