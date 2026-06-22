@@ -1,0 +1,1 @@
+ALTER TABLE membres MODIFY COLUMN categorie_id BIGINT NULL;
