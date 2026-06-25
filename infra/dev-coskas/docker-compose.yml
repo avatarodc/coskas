@@ -1,0 +1,23 @@
+services:
+
+  coskas-db-dev:
+    image: mysql:8.0
+    container_name: coskas-db-dev
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-coskas_dev_local}
+      MYSQL_DATABASE: coskas
+      MYSQL_ROOT_HOST: '%'
+    volumes:
+      - coskas-db-dev-data:/var/lib/mysql
+    ports:
+      - "127.0.0.1:3307:3306"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-uroot", "-p${MYSQL_ROOT_PASSWORD:-coskas_dev_local}", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+volumes:
+  coskas-db-dev-data:
