@@ -4,6 +4,8 @@ Application web de gestion des cotisations du **COSKAS** (Comité d'Organisation
 
 Projet réalisé dans le cadre du mémoire de fin d'études — Master 2 Génie Logiciel, ISI Dakar.
 
+> **English summary** — COSKAS is a full-stack contribution-management platform for a community organisation structured into national and local sections: members, activities, contributions (three calculation strategies), mobile-money payments (Wave / Orange Money via PayDunya), expenses, real-time dashboards and financial reports. Built with **Java 21 / Spring Boot 3.3** (multi-module Maven, JWT RS256, Spring Data JPA, Flyway, MySQL) and **Angular 18** (standalone components, signals, Tailwind). Final-year project, Master 2 Software Engineering, ISI Dakar.
+
 ---
 
 ## Fonctionnalités
@@ -145,3 +147,13 @@ Le schéma est versionné avec **Flyway** (`coskas-web/src/main/resources/db/mig
 ## Auteur
 
 **Mamadou GUEYE** — Master 2 Génie Logiciel, ISI Dakar
+
+## Captures d'écran / Screenshots
+
+> Les captures seront ajoutées ici. Pour en déposer une : placer l'image dans `docs/screenshots/` et l'appeler ci-dessous.
+> *Screenshots will be added here. To add one: drop the image in `docs/screenshots/` and reference it below.*
+
+<!--
+![Tableau de bord](docs/screenshots/dashboard.png)
+![Cotisations](docs/screenshots/cotisations.png)
+-->
